@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "brand": "Курс ИИ — школьный каталог",
-  "updated_at": "2026-11-22",
+  "updated_at": "2026-12-03",
   "scope": "school",
   "products": [
     {
@@ -45,26 +45,10 @@
       "keywords": "text search code agents"
     },
     {
-      "id": "tool-s06",
-      "title": "Xiaomi MiMo V2.6 Pro",
-      "href": "/school-ai-courses/tools/#tool-s06",
-      "category": "Текст и общение, Изображения, Поиск и исследования, Агенты и автоматизация",
-      "description": "MiMo Chat и мультимодальные модели, включая MiMo-V2.6-Pro. Вход и лимиты зависят от условий сервиса.",
-      "keywords": "text media search agents"
-    },
-    {
-      "id": "tool-s07",
-      "title": "MiniMax M3.1 Flash",
-      "href": "/school-ai-courses/tools/#tool-s07",
-      "category": "Программирование, Агенты и автоматизация, Изображения",
-      "description": "Модель для кода, визуального анализа и многошаговых задач в MiniMax Code; доступность зависит от аккаунта.",
-      "keywords": "code agents media"
-    },
-    {
       "id": "tool-s08",
       "title": "DeepAI",
       "href": "/school-ai-courses/tools/#tool-s08",
-      "category": "Текст и общение, Поиск и исследования, Изображения, Видео, Редактирование, Программирование",
+      "category": "Текст и общение, Поиск и исследования, Видео, Редактирование, Программирование",
       "description": "Один сервис — несколько режимов",
       "keywords": "text search media video edit code"
     },
@@ -107,14 +91,6 @@
       "category": "Изображения, Видео, Редактирование",
       "description": "Изображения и видео из текста, кадров и референсов",
       "keywords": "media video edit"
-    },
-    {
-      "id": "tool-s14",
-      "title": "Recraft",
-      "href": "/school-ai-courses/tools/#tool-s14",
-      "category": "Изображения",
-      "description": "Изображения и дизайн",
-      "keywords": "media"
     },
     {
       "id": "tool-s15",
@@ -177,16 +153,8 @@
       "title": "Roboflow",
       "href": "/school-ai-courses/tools/#tool-s22",
       "category": "Каталоги и сравнение моделей, Изображения",
-      "description": "Сравнение vision-моделей",
+      "description": "Платформа для проектов с распознаванием изображений: помогает размечать примеры, обучать и проверять модели — например, чтобы находить объекты на фото или видео.",
       "keywords": "aggregate media"
-    },
-    {
-      "id": "tool-s23",
-      "title": "Poe",
-      "href": "/school-ai-courses/tools/#tool-s23",
-      "category": "Каталоги и сравнение моделей, Текст и общение, Изображения",
-      "description": "Каталог моделей и ботов",
-      "keywords": "aggregate text media"
     },
     {
       "id": "tool-s24",
@@ -200,7 +168,7 @@
       "id": "tool-s25",
       "title": "Arctic Playground",
       "href": "/school-ai-courses/tools/#tool-s25",
-      "category": "Каталоги и сравнение моделей, Текст и общение, Программирование, Изображения",
+      "category": "Каталоги и сравнение моделей, Текст и общение, Программирование",
       "description": "Несколько моделей рядом для сравнения",
       "keywords": "aggregate text code media"
     },
@@ -221,28 +189,12 @@
       "keywords": "text code agents"
     },
     {
-      "id": "tool-s28",
-      "title": "Gemini",
-      "href": "/school-ai-courses/tools/#tool-s28",
-      "category": "Текст и общение, Поиск и исследования, Изображения, Агенты и автоматизация",
-      "description": "Общение, поиск, объяснения и работа с изображениями",
-      "keywords": "text search media agents"
-    },
-    {
       "id": "tool-s29",
       "title": "Consensus",
       "href": "/school-ai-courses/tools/#tool-s29",
       "category": "Поиск и исследования, Текст и общение",
       "description": "Ответы по научным публикациям со ссылками на исследования",
       "keywords": "search text"
-    },
-    {
-      "id": "tool-s30",
-      "title": "Ideogram",
-      "href": "/school-ai-courses/tools/#tool-s30",
-      "category": "Изображения, Идеи",
-      "description": "Генерация картинок, афиш и надписей на изображениях",
-      "keywords": "media ideas"
     },
     {
       "id": "tool-s31",
@@ -320,7 +272,7 @@
       "id": "tool-s40",
       "title": "ElevenLabs",
       "href": "/school-ai-courses/tools/#tool-s40",
-      "category": "Музыка и озвучивание, Изображения",
+      "category": "Музыка и озвучивание",
       "description": "Озвучивание текстов, голоса и звуковые эффекты",
       "keywords": "music media"
     },
@@ -435,6 +387,22 @@
       "category": "API инференса",
       "description": "Хостинг и API для моделей из меняющегося каталога Groq; не модель Grok и не обычный чат.",
       "keywords": "groq api inference developer rate limits модели"
+    },
+    {
+      "id": "tool-s28",
+      "title": "Gemini",
+      "href": "/school-ai-courses/tools/#tool-s28",
+      "category": "Текст и общение, Поиск и исследования, Изображения, Агенты и автоматизация",
+      "description": "Общение, поиск, объяснения и работа с изображениями",
+      "keywords": "text search media agents"
+    },
+    {
+      "id": "tool-s30",
+      "title": "Ideogram",
+      "href": "/school-ai-courses/tools/#tool-s30",
+      "category": "Изображения, Идеи",
+      "description": "Генерация картинок, афиш и надписей на изображениях",
+      "keywords": "media ideas"
     }
   ]
 }
