@@ -14,7 +14,7 @@
 .course-note,.teacher-box{padding:20px;border:1px solid #d5e4f4;border-left:5px solid #6799ca;border-radius:14px;background:#f4f8fc;line-height:1.55;color:#344a67}
 .lesson-grid{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;counter-reset:lesson}
 .lesson-grid li{counter-increment:lesson;display:grid;align-content:start;gap:7px;padding:20px;border:1px solid var(--b-line);border-radius:19px;background:#fbfcfe}
-.lesson-grid li:before{content:"ЗАНЯТИЕ 0" counter(lesson);font-size:.72rem;color:#4679ad;font-weight:850;letter-spacing:.1em}.lesson-tag{font-size:.7rem;font-weight:800;color:#526c8d;letter-spacing:.07em}
+.lesson-grid li:before{content:"ЗАНЯТИЕ " counter(lesson,decimal-leading-zero);font-size:.72rem;color:#4679ad;font-weight:850;letter-spacing:.1em}.lesson-tag{font-size:.7rem;font-weight:800;color:#526c8d;letter-spacing:.07em}
 .lesson-grid h3{margin:2px 0;font-size:1.22rem;line-height:1.25}.lesson-grid p{margin:0;color:var(--b-muted);line-height:1.5}.lesson-output{padding-top:10px;margin-top:3px;border-top:1px solid #e4ebf3;color:#25496f;font-weight:700;font-size:.92rem;line-height:1.45}
 .work-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.7fr);gap:28px;margin-top:20px}.work-fields{min-width:0}.field-label{display:block;font-weight:750;margin:20px 0 8px;color:#213858}
 .field{display:block;width:100%;box-sizing:border-box;border:1.5px solid #b9cbe0;border-radius:13px;padding:12px 14px;background:#fff;color:var(--b-ink);font:inherit;line-height:1.45;resize:vertical}
