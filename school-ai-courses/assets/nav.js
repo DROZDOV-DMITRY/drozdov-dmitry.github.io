@@ -4,6 +4,89 @@
   const path = location.pathname.replace(/index\.html$/, '');
   const home = path === ROOT;
 
+  function installMaintenanceFolderEntry() {
+    const required = new Set(['KeyQ', 'KeyW', 'Digit1', 'Digit2']);
+    const held = new Set();
+    let timer = 0;
+    let entry = null;
+
+    const inEditableTarget = target => {
+      if (!(target instanceof Element)) return false;
+      return Boolean(target.closest('input,textarea,select,[contenteditable=""],[contenteditable="true"],[role="textbox"]'));
+    };
+    const clearHold = () => {
+      if (timer) window.clearTimeout(timer);
+      timer = 0;
+    };
+    const hideEntry = () => {
+      if (entry) entry.remove();
+      entry = null;
+    };
+    const revealEntry = () => {
+      if (entry) return;
+      const slot = document.createElement('section');
+      slot.className = 's14-maintenance-access';
+      slot.setAttribute('aria-label', 'Папка обслуживания');
+      slot.style.cssText = 'display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px auto;padding:14px 18px;max-width:1120px;border:1px solid #9bb9ad;border-radius:14px;background:#f4faf6;color:#173c35;font:500 15px/1.45 system-ui,sans-serif;';
+
+      const note = document.createElement('p');
+      note.textContent = 'Служебная папка. Если Edge спросит, разреши открыть Проводник.';
+      note.style.cssText = 'margin:0;flex:1 1 280px;';
+
+      const open = document.createElement('a');
+      open.href = 's14panel://open-folder';
+      open.textContent = 'Открыть папку обслуживания';
+      open.setAttribute('aria-label', 'Открыть локальную папку обслуживания в Проводнике');
+      open.style.cssText = 'display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:10px;background:#155e53;color:#fff;text-decoration:none;font-weight:700;';
+
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.textContent = 'Скрыть';
+      close.addEventListener('click', hideEntry);
+      close.style.cssText = 'min-height:42px;padding:0 14px;border:1px solid #91aaa1;border-radius:10px;background:#fff;color:#173c35;font:inherit;cursor:pointer;';
+
+      slot.append(note, open, close);
+      const schedule = document.querySelector('.home-schedule');
+      if (schedule && schedule.parentNode) schedule.insertAdjacentElement('afterend', slot);
+      else document.querySelector('main')?.appendChild(slot);
+      entry = slot;
+      slot.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      open.focus({ preventScroll: true });
+    };
+
+    document.addEventListener('keydown', event => {
+      if (inEditableTarget(event.target)) return;
+      if (!required.has(event.code)) return;
+      event.preventDefault();
+      held.add(event.code);
+      if (held.size === required.size && [...required].every(code => held.has(code)) && !timer) {
+        timer = window.setTimeout(() => {
+          timer = 0;
+          revealEntry();
+          held.clear();
+        }, 1100);
+      }
+    }, true);
+
+    document.addEventListener('keyup', event => {
+      if (required.has(event.code)) {
+        held.delete(event.code);
+        if (held.size !== required.size) clearHold();
+      }
+    }, true);
+
+    window.addEventListener('blur', () => {
+      held.clear();
+      clearHold();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        held.clear();
+        clearHold();
+      }
+    });
+  }
+
   const AI_SERVICES = [
     { id: 'qwen', name: 'Qwen', note: 'чат Qwen', url: 'https://chat.qwen.ai/' },
     { id: 'perplexity', name: 'Perplexity', note: 'чат с поиском и источниками', url: 'https://www.perplexity.ai/' },
@@ -145,6 +228,7 @@
   }
 
   if (home) {
+    installMaintenanceFolderEntry();
     const homeNav = document.querySelector('.home-nav');
     const homeLinks = document.querySelector('.home-links');
     if (homeLinks) {
