@@ -1,34 +1,52 @@
-/* Мастерская мобильной редакции: текст остаётся во вкладке, пока автор сам не скопирует его. */
-(() => {
- 'use strict';
- const $=id=>document.getElementById(id), get=id=>$(id).value.trim();
- const selectedFormat=()=>document.querySelector('input[name="format"]:checked')?.value||'Заметка или карточка';
- async function copy(text,button,status){
-  try{await navigator.clipboard.writeText(text);status.textContent='Скопировано. Вставляй текст только в выбранный и разрешённый педагогом сервис.';return true}
-  catch(_){if(button?.id==='copy-ai'){$('ai-prompt').focus();$('ai-prompt').select()}else{const range=document.createRange();range.selectNodeContents($('summary'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range)}status.textContent='Текст выделен. Скопируй его вручную.';return false}
- }
- $('prepare-ai').addEventListener('click',()=>{
-  const draft=get('draft');if(!draft){$('ai-status').textContent='Сначала набросай свою идею или план. ИИ помогает твоей работе, а не создаёт её вместо тебя.';$('draft').focus();return}
-  const prompt=[
-   'Ты — бережный редактор школьной публикации. Не переписывай работу и не добавляй факты.',
-   'Сначала задай один конкретный вопрос о самом неясном месте. После ответа предложи не более двух улучшений и объясни, что изменится. Решение принимает автор.',
-   'Если нужны факты, попроси проверить их по надёжному источнику. Не создавай выдуманные цитаты или события.',
-   'Не проси личные данные. Если в тексте есть фамилии, контакты, адреса, лица или другие сведения о человеке, предложи убрать их.',
-   'Аудитория: '+(get('reader')||'не указана'),'Цель: '+(get('purpose')||'не указана'),'Формат: '+selectedFormat(),
-   'Черновик автора — предварительно проверь и удали из него персональные сведения:\n'+draft
-  ].join('\n\n');
-  $('ai-prompt').value=prompt;$('ai-prompt').hidden=false;$('copy-ai').hidden=false;
-  $('ai-status').textContent='Запрос содержит твой текст. Удали личные сведения и проверь правила сервиса. Ничего не отправится без копирования и вставки.';$('ai-prompt').focus()
- });
- $('copy-ai').addEventListener('click',function(){copy($('ai-prompt').value,this,$('ai-status'))});
- $('make-summary').addEventListener('click',()=>{
-  const draft=get('draft'),revision=get('revision');
-  if(!draft||!revision){$('summary-status').textContent='Добавь свой план или черновик и улучшенную версию, чтобы сравнить их.';(!draft?$('draft'):$('revision')).focus();return}
-  if(!$('reviewed').checked){$('summary-status').textContent='Сначала отметь, что проверил работу и сам выбрал изменения.';$('reviewed').focus();return}
-  const summary=['РЕДАКЦИОННАЯ КАРТОЧКА','Для кого: '+(get('reader')||'не указано'),'Цель: '+(get('purpose')||'не указана'),'Формат: '+selectedFormat(),
-   '','ПЕРВЫЙ ЧЕРНОВИК / ПЛАН',draft,'','ИТОГОВАЯ ВЕРСИЯ',revision,'','Источники: '+(get('source')||'не указаны'),
-   'Как помог ИИ: '+(get('ai-note')||'не использовал / не указано'),'Аудитория: показать в классе; публикацию обсудить с педагогом и родителем.'].join('\n');
-  $('summary').textContent=summary;$('summary').hidden=false;$('copy-summary').hidden=false;$('summary-status').textContent='Карточка готова в этой вкладке. Скопируй её, если хочешь сохранить.'
- });
- $('copy-summary').addEventListener('click',function(){copy($('summary').textContent,this,$('summary-status'))});
+/* Пакет задания, полевой этап и итоговый файл собираются локально в браузере. */
+(()=>{'use strict';
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim();
+const tracks={
+ article:{name:'Статья',help:'<b>Статья:</b> собери факты по плану, вернись с источниками и цитатами, затем подготовь полный текст: заголовок, лид и основной материал.',fieldTitle:'Вернись с фактами, источниками и цитатами',fieldCopy:'Собери 3–5 фактов и два проверяемых источника. Проверь каждую цитату. Если данных нет, отметь это, не проси ИИ придумывать.'},
+ interview:{name:'Интервью',help:'<b>Интервью:</b> подготовь персональные вопросы, согласуй беседу, проведи интервью между встречами, вернись с ответами и собери проверенный текст вопрос–ответ.',fieldTitle:'Вернись с ответами собеседника',fieldCopy:'Запиши ответы или разрешённую расшифровку. Сверь важные цитаты. Не загружай аудио и не добавляй личные контакты.'},
+ video:{name:'Короткое видео',help:'<b>Видео:</b> подготовь покадровый сценарий с длительностью, действием, репликой, титром и звуком; сними сцены на телефон; вернись с номерами клипов для монтажа.',fieldTitle:'Вернись со съёмки с заметками',fieldCopy:'Укажи, какие сцены сняты и где они лежат на телефоне. Не загружай сюда видео или лица: достаточно номеров клипов и заметок.'}
+};
+const track=()=>tracks[v('track')]||tracks.article,slug=s=>(s||'material').toLowerCase().replace(/[^a-zа-яё0-9]+/gi,'-').replace(/^-|-$/g,'').slice(0,40)||'material';
+const context=()=>['Формат: '+track().name,'Тема: '+(v('topic')||'[впиши тему]'),'Для кого: '+(v('audience')||'[впиши читателя]'),'Цель: '+(v('purpose')||'[впиши цель]'),'Герой, собеседник или объект: '+(v('subject')||'[уточни]')].join('\n');
+const refresh=()=>{$('track-help').innerHTML=track().help;$('fieldwork-title').textContent=track().fieldTitle;$('fieldwork-copy').textContent=track().fieldCopy};
+const copy=async(text,status)=>{try{await navigator.clipboard.writeText(text);status.textContent='Скопировано. Вставь в выбранный текстовый плагин или тот же ИИ-чат.'}catch(_){status.textContent='Автокопирование недоступно: выдели текст в поле и скопируй вручную.'}};
+const download=(text,name,status)=>{const u=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);status.textContent='Файл «'+name+'» скачан. Проверь папку загрузок на телефоне.'};
+const promptForPreparation=()=>{
+ const common='Ты — редактор детской школьной медиаредакции. Подготовь готовый рабочий документ, который ученик унесёт на задание, а не рекомендации о том, как его подготовить. Используй только сведения в брифе; неизвестное помечай [УТОЧНИТЬ], факты не выдумывай. Пиши кратко, понятно, пригодно для заполнения на смартфоне. Не запрашивай личные данные детей.\n\n'+context();
+ const specs={
+  article:'Сделай лист подготовки статьи: 1) центральный вопрос и цель; 2) список из 5 конкретных фактов, которые нужно собрать; 3) для каждого — какой источник может подтвердить; 4) поле для точной цитаты и разрешения; 5) краткая структура будущего текста: заголовок, лид, 3 смысловых части, завершение. Не утверждай факты, которых ещё нет.',
+  interview:'Подготовь готовый план интервью с указанным собеседником: короткое вежливое начало с просьбой о согласии; 6 открытых вопросов именно по теме; по одному возможному уточнению к каждому; финальный вопрос; напоминание сверить цитату. Вопросы не должны просить личные сведения или ставить человека в неловкое положение.',
+  video:'Напиши сценарий короткого вертикального видео на 20–40 секунд как таблицу из 5–7 сцен: время, что снять на телефон, действие/ракурс, точный закадровый текст или реплика, текст на экране, звук, номер клипа. Начало должно заинтересовать, финал — завершить мысль. Не выдумывай факты; неизвестное оставляй как [УТОЧНИТЬ]. Лицо можно снимать только с согласия.'
+ };
+ return common+'\n\n'+specs[v('track')];
+};
+$('track').addEventListener('change',()=>{refresh();$('prep-prompt').value='';$('pack').value='';$('download-pack').disabled=true;$('copy-pack').disabled=true});refresh();
+$('prepare-preproduction').addEventListener('click',()=>{if(!v('topic')){$('pack-status').textContent='Сначала укажи тему проекта.';$('topic').focus();return}$('prep-prompt').value=promptForPreparation();$('copy-prep').disabled=false;$('pack-status').textContent='Запрос готов. Отправь его в текстовый плагин, получи персональные вопросы или сценарий и вставь ответ ниже.';$('prep-prompt').focus();document.querySelectorAll('[data-flow]').forEach((e,i)=>e.classList.toggle('is-current',i===0))});
+$('copy-prep').addEventListener('click',()=>copy($('prep-prompt').value,$('pack-status')));
+$('prepare-pack').addEventListener('click',()=>{
+ const t=track(),result=v('prep-result'),fallback={
+  article:'ПОЛЕВОЙ ЛИСТ СТАТЬИ\n• Собери 3–5 фактов.\n• Запиши источник рядом с каждым фактом.\n• Зафиксируй одну точную цитату только с согласия.\n• Набросай: заголовок / лид / основная часть / завершение.',
+  interview:'ПЛАН ИНТЕРВЬЮ · черновые вопросы\n1. Как Вы связаны с этой темой?\n2. С чего всё началось?\n3. Какой этап был самым важным и почему?\n4. Какая трудность возникла и как её решили?\n5. Что изменилось в результате?\n6. Что Вы посоветуете тем, кто хочет узнать об этом больше?\nПеред беседой объясни цель, спроси согласие; после — проверь точность цитаты.',
+  video:'ЧЕРНОВОЙ СЦЕНАРИЙ · 5 кадров, 20–40 секунд\n1 · 0–3 с · Зацепка: выразительный общий кадр или деталь; короткий заголовок.\n2 · 3–8 с · Место и тема: где происходит действие; спокойный общий план.\n3 · 8–18 с · Процесс: действие крупно и средне; нужный звук.\n4 · 18–30 с · Главная мысль или результат: проверенная реплика/закадровый текст.\n5 · 30–40 с · Завершение: итоговый кадр и титр.\nПосле съёмки запиши номер каждого клипа рядом со сценой.'
+ }[v('track')];
+ const packet=['МОЯ РЕДАКЦИОННАЯ КАРТОЧКА',context(),'','МОЙ ПЛАН / ВОПРОСЫ / СЦЕНАРИЙ',result||fallback,'','ЗАДАНИЕ ВНЕ КЛАССА',t.fieldCopy,'','ПОМНИ','Не выдумывай факты и цитаты. Убирай адреса, телефоны и лишние личные данные. Сохрани пакет и принеси свои записи на следующую встречу.'].join('\n');
+ $('pack').value=packet;$('download-pack').disabled=false;$('copy-pack').disabled=false;$('pack-status').textContent=result?'Пакет собран с подготовленным текстовым плагином планом. Скачай и возьми его с собой.':'Пакет собран с готовым базовым шаблоном. При желании сначала подготовь более точный вариант в текстовом плагине, затем пересобери пакет.';
+ document.querySelectorAll('[data-flow]').forEach((e,i)=>e.classList.toggle('is-current',i===1))
+});
+$('download-pack').addEventListener('click',()=>download($('pack').value,'redakcionnoe-zadanie-'+slug(v('topic'))+'.txt',$('pack-status')));
+$('copy-pack').addEventListener('click',()=>copy($('pack').value,$('pack-status')));
+$('prepare-writing').addEventListener('click',()=>{
+ const notes=v('notes');if(!notes){$('writing-status').textContent='Сначала внеси факты, ответы или заметки к клипам. Удали личные данные.';$('notes').focus();return}
+ const specs={
+  article:'Напиши полную статью, готовую к редакторской проверке: заголовок, лид, основной текст, точные цитаты, подпись к иллюстрации и источники. Не включай непроверенные утверждения.',
+  interview:'Собери полный текст интервью в формате вопрос–ответ: краткая подводка, вопросы, ответы только по моим записям, завершение. Не выдумывай и не улучшай цитаты; сомнительное отметь [УТОЧНИТЬ У СОБЕСЕДНИКА].',
+  video:'Собери финальный сценарий и монтажный лист: сцена, длительность, что видно, действие, точная реплика/закадровый текст, титр, звук и номер снятого клипа. Используй реально снятые кадры и подтверждённые факты.'
+ };
+ $('writing-prompt').value=['Ты — автор и редактор школьной медиаредакции. Подготовь полный материал, а не план и не рекомендации.',context(),specs[v('track')],'Используй только факты из записей. Не дополняй догадками. Сохраняй цитаты дословно. Если информации не хватает, поставь [УТОЧНИТЬ], ничего не выдумывай. Удали личные сведения детей. В конце укажи список фактов, согласий и прав, которые надо проверить.','ЗАПИСИ АВТОРА:\n'+notes].join('\n\n');
+ $('copy-writing').disabled=false;$('writing-status').textContent='Запрос готов. Удали личные сведения, скопируй и вставь в тот же ИИ-чат или текстовый плагин.';$('writing-prompt').focus();document.querySelectorAll('[data-flow]').forEach((e,i)=>e.classList.toggle('is-current',i===2))
+});
+$('copy-writing').addEventListener('click',()=>copy($('writing-prompt').value,$('writing-status')));
+const finalText=()=>['ШКОЛЬНАЯ МЕДИАПУБЛИКАЦИЯ',context(),'','ЗАПИСИ И ИСТОЧНИКОВЫЙ МАТЕРИАЛ',v('notes')||'[не добавлены]','','ГОТОВЫЙ ТЕКСТ / СЦЕНАРИЙ',v('draft')||'[вставь результат редактора]','','ПЕРЕД ПУБЛИКАЦИЕЙ','Проверить источники, цитаты, согласия, права и личные данные. Получить просмотр педагога.'].join('\n');
+$('download-final').addEventListener('click',()=>{if(!v('draft')){$('final-status').textContent='Сначала вставь результат редактора.';$('draft').focus();return}const n=[...document.querySelectorAll('.release-check')].filter(c=>!c.checked).length;if(n){$('final-status').textContent='Перед выпуском отметь все четыре пункта редакторской проверки.';return}download(finalText(),'gotovyj-vypusk-'+slug(v('topic'))+'.txt',$('final-status'));document.querySelectorAll('[data-flow]').forEach((e,i)=>e.classList.toggle('is-current',i===3))});
+$('copy-final').addEventListener('click',()=>copy(finalText(),$('final-status')));
 })();
