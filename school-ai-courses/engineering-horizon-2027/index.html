@@ -10,14 +10,16 @@
 <style>
 :root{color-scheme:light;--navy:#142340;--ink:#202d43;--muted:#52647a;--blue:#224f9c;--line:#dbe3ef;--paper:#fff;--accent:#ffcf77}
 *{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--blue)}a:focus-visible,summary:focus-visible{outline:3px solid #2763c5;outline-offset:5px}header,main,footer{width:min(1080px,calc(100% - 48px));margin-inline:auto}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}.brand{font-weight:750;text-decoration:none;color:var(--navy)}.brand small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}.back{font-size:.9rem;text-decoration:none;font-weight:650}.back:hover{text-decoration:underline}
-.hero{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;background:linear-gradient(125deg,#152a52,#244d86);padding:clamp(28px,5vw,58px);color:white;display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:center}.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff26;border-radius:50%;right:-145px;top:-145px;z-index:-1}.eyebrow{margin:0 0 12px;color:#bcd7ff;font-size:clamp(.78rem,1.4vw,.92rem);font-weight:650;letter-spacing:.055em;text-transform:uppercase}h1{font-size:clamp(2.1rem,5.4vw,4rem);line-height:1.05;letter-spacing:-.045em;margin:0 0 16px;text-wrap:balance}.nomination{display:inline-block;font-weight:750;color:var(--accent);font-size:1.12rem;margin:0 0 12px}.intro{font-size:clamp(1rem,1.8vw,1.16rem);max-width:42em;margin:0;color:#ecf3ff}.hero-facts{border:1px solid #ffffff38;background:#ffffff12;border-radius:19px;padding:24px;display:grid;gap:14px}.deadline{border-bottom:1px solid #ffffff38;padding-bottom:14px}.deadline span,.fact-label{display:block;color:#d4e4ff;font-size:.84rem}.deadline strong{display:block;color:var(--accent);font-size:clamp(1.45rem,2.8vw,2rem);line-height:1.15;margin-top:5px}.hero-facts b{font-size:1.02rem}.hero-facts p{margin:0}
-section.projects{padding:34px 0 24px}h2{font-size:clamp(1.45rem,3vw,2rem);letter-spacing:-.025em;line-height:1.2;margin:0 0 16px}.project-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;list-style:none;margin:0 0 16px;padding:0}.project-grid li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:19px 14px;font-weight:700;min-height:100px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow-wrap:anywhere;hyphens:auto}.project-grid li:before{display:block;content:"";width:32px;height:5px;background:#5079bb;border-radius:5px}.project-grid li:nth-child(2):before{background:#b57b2c}.project-grid li:nth-child(3):before{background:#3e8c78}.project-grid li:nth-child(4):before{background:#795ba2}.project-grid li:nth-child(5):before{background:#367b9f}.note{margin:0;color:var(--muted)}
-.start{background:#e7eef9;border-radius:18px;padding:24px 28px;margin:0 0 24px;border-left:5px solid #3b68ae}.start h2{font-size:1.45rem;margin:0 0 8px}.start p{margin:0}.process{margin-top:10px!important;color:var(--muted);font-size:.94rem}
-details{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-bottom:28px;overflow:visible}summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;padding:21px 24px;font-weight:750;font-size:1.18rem;border-radius:18px;color:var(--navy)}summary::-webkit-details-marker{display:none}summary::after{content:"+";display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:#e7eef9;color:var(--blue);font-size:1.55rem;font-weight:500;line-height:1}details[open] summary::after{content:"−"}details[open] summary{border-bottom:1px solid var(--line);border-radius:18px 18px 0 0}.teacher-content{padding:24px}.teacher-content dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 25px;margin:0 0 20px}.teacher-content dl div{border-bottom:1px solid var(--line);padding:10px 0}.teacher-content dt{font-size:.85rem;color:var(--muted)}.teacher-content dd{font-weight:700;margin:3px 0 0;overflow-wrap:anywhere}.teacher-content p{margin:12px 0 0}.teacher-content h3{margin:24px 0 8px;font-size:1.12rem}.teacher-content .service-note{font-size:.9rem;color:var(--muted)}
+.hero{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;background:linear-gradient(125deg,#152a52,#244d86);padding:clamp(28px,5vw,58px);color:white;display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:center}.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff26;border-radius:50%;right:-145px;top:-145px;z-index:-1}.eyebrow{margin:0 0 12px;color:#bcd7ff;font-size:clamp(.78rem,1.4vw,.92rem);font-weight:650;letter-spacing:.055em;text-transform:uppercase}h1{font-size:clamp(2.1rem,5.4vw,4rem);line-height:1.05;letter-spacing:-.045em;margin:0 0 16px;text-wrap:balance}.intro{font-size:clamp(1rem,1.8vw,1.16rem);max-width:42em;margin:0;color:#ecf3ff}.hero-facts{border:1px solid #ffffff38;background:#ffffff12;border-radius:19px;padding:24px;display:grid;gap:14px}.deadline{border-bottom:1px solid #ffffff38;padding-bottom:14px}.deadline span,.fact-label{display:block;color:#d4e4ff;font-size:.84rem}.deadline strong{display:block;color:var(--accent);font-size:clamp(1.45rem,2.8vw,2rem);line-height:1.15;margin-top:5px}.hero-facts b{font-size:1.02rem}.hero-facts p{margin:0}
+section.projects{padding:34px 0 24px}h2{font-size:clamp(1.45rem,3vw,2rem);letter-spacing:-.025em;line-height:1.2;margin:0 0 16px}
+.start{background:#e7eef9;border-radius:18px;padding:24px 28px;margin:0 0 24px;border-left:5px solid #3b68ae}.start h2{font-size:1.45rem;margin:0 0 8px}.start p{margin:0}
+details{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-bottom:28px;overflow:visible}summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;padding:21px 24px;font-weight:750;font-size:1.18rem;border-radius:18px;color:var(--navy)}summary::-webkit-details-marker{display:none}summary::after{content:"+";display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:#e7eef9;color:var(--blue);font-size:1.55rem;font-weight:500;line-height:1}details[open] summary::after{content:"−"}details[open] summary{border-bottom:1px solid var(--line);border-radius:18px 18px 0 0}.teacher-content{padding:24px}.teacher-content p{margin:12px 0 0}
 footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:.9rem;color:var(--muted)}
-@media(max-width:1000px){.hero{grid-template-columns:1fr;gap:24px}.hero-facts{grid-template-columns:1fr 1fr;gap:14px}.deadline{grid-column:1/-1}.project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:530px){header,main,footer{width:calc(100% - 28px)}header{padding:14px 0}.hero{border-radius:20px;padding:24px 20px}.hero-facts{padding:16px;gap:12px}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.project-grid li{font-size:.94rem;min-height:88px;padding:14px 12px}.start{padding:20px}.teacher-content{padding:16px}.teacher-content dl{grid-template-columns:1fr}summary{padding:17px 16px;font-size:1.05rem}.back{font-size:.82rem}}
-@media print{body{background:white}header,footer{width:100%}main{width:100%}.hero{background:#fff;color:#142340;border:1px solid #dbe3ef;padding:20px;grid-template-columns:1.3fr .7fr}.hero p,.hero span,.hero strong,.hero b{color:#142340}.hero-facts{border-color:#dbe3ef}details:not([open]) .teacher-content{display:none}.project-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.back{display:none}}
+@media(max-width:1000px){.hero{grid-template-columns:1fr;gap:24px}.hero-facts{grid-template-columns:1fr 1fr;gap:14px}.deadline{grid-column:1/-1}}
+@media(max-width:530px){header,main,footer{width:calc(100% - 28px)}header{padding:14px 0}.hero{border-radius:20px;padding:24px 20px}.hero-facts{padding:16px;gap:12px}.start{padding:20px}.teacher-content{padding:16px}summary{padding:17px 16px;font-size:1.05rem}.back{font-size:.82rem}}
+@media print{body{background:white}header,footer{width:100%}main{width:100%}.hero{background:#fff;color:#142340;border:1px solid #dbe3ef;padding:20px;grid-template-columns:1.3fr .7fr}.hero p,.hero span,.hero strong,.hero b{color:#142340}.hero-facts{border-color:#dbe3ef}details:not([open]) .teacher-content{display:none}.back{display:none}}
+.project-description{font-size:1.12rem;margin:0;max-width:68ch}.conditions,.teacher-list{padding-left:1.25em;margin:12px 0 0}.conditions li,.teacher-list li{padding:3px 0;line-height:1.55}.teacher-content{display:grid;grid-template-columns:1fr 1fr;gap:26px}.teacher-content h2{font-size:1.25rem;margin:0 0 10px}.teacher-content section+section{border-left:1px solid var(--line);padding-left:26px}.organizer{margin:0 0 24px;color:var(--muted)}.organizer p{margin:0}.hero-facts{overflow-wrap:anywhere}.hero-facts .deadline strong{font-size:clamp(1.35rem,2.6vw,1.85rem)}
+@media(max-width:1000px){.hero-facts{grid-template-columns:1fr}.deadline{grid-column:auto}}@media(max-width:650px){.teacher-content{grid-template-columns:1fr;gap:20px}.teacher-content section+section{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:20px}}
 </style>
 </head>
 <body>
@@ -27,49 +29,53 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:.9rem;colo
 <div>
 <p class="eyebrow">Открытый городской конкурс технических проектов</p>
 <h1 id="contest-title">Инженерный горизонт — 2027</h1>
-<p class="nomination">Номинация «Программирование»</p>
-<p class="intro">Попробуй себя в роли разработчика программного обеспечения. Создай собственную игру, приложение или полезную программу с помощью искусственного интеллекта.</p>
+<p class="intro">МАУ ДО ДЮЦ «Ровесник» приглашает школьников принять участие в конкурсе технического творчества.</p>
 </div>
-<aside class="hero-facts" aria-label="Условия участия">
-<div class="deadline"><span>Подать работу до</span><strong>26 февраля 2027</strong></div>
-<p><span class="fact-label">Участники</span><b>6–16 лет</b></p>
-<p><span class="fact-label">Команда</span><b>1–2 ученика</b></p>
-<p><span class="fact-label">Участие</span><b>Бесплатное</b></p>
-<p><span class="fact-label">Формат</span><b>Заочный</b></p>
+<aside class="hero-facts" aria-label="Сроки конкурса">
+<div class="deadline"><span>Приём заявок и конкурсных материалов — до</span><strong>26 февраля 2027 года</strong></div>
+<p><span class="fact-label">Подведение итогов</span><b>С 9 по 12 марта 2027 года</b></p>
 </aside>
 </section>
 <section class="projects" aria-labelledby="projects-title">
-<h2 id="projects-title">Что можно создать</h2>
-<ul class="project-grid">
-<li>Компьютерную игру</li><li>Интерактивный тренажёр</li><li>Образовательное приложение</li><li>Виртуальный симулятор</li><li>Полезную программу или сервис</li>
-</ul>
-<p class="note">Знать языки программирования на старте необязательно.</p>
+<h2 id="projects-title">Номинация «Программирование»</h2>
+<p class="project-description">На конкурс принимаются компьютерные игры, сайты, приложения и проекты с элементами робототехники.</p>
 </section>
-<section class="start" aria-labelledby="start-title">
-<h2 id="start-title">Хочешь участвовать?</h2>
-<p>Придумай, что тебе хотелось бы создать, и расскажи об этом своему преподавателю. Можно участвовать одному или вместе с другом.</p>
-<p class="process">Ты самостоятельно придумаешь идею, сформулируешь задания для нейросети, проверишь работу программы и улучшишь её.</p>
+<section class="start" aria-labelledby="conditions-title">
+<h2 id="conditions-title">Условия участия</h2>
+<ul class="conditions">
+<li>Возраст участников — от 6 до 16 лет.</li>
+<li>Возрастные категории: 6–8, 9–12 и 13–16 лет.</li>
+<li>Индивидуальное или командное участие (не более двух участников).</li>
+<li>Формат проведения — заочный.</li>
+<li>Участие бесплатное.</li>
+</ul>
 </section>
 <details>
 <summary>Информация для преподавателей</summary>
 <div class="teacher-content">
-<dl>
-<div><dt>Возраст участников</dt><dd>6–16 лет</dd></div>
-<div><dt>Возрастные категории</dt><dd>6–8, 9–12, 13–16 лет</dd></div>
-<div><dt>Команда</dt><dd>Один или два ученика</dd></div>
-<div><dt>Формат разработки</dt><dd>HTML + CSS + JavaScript</dd></div>
-<div><dt>Инструмент разработки</dt><dd>DeepSeek</dd></div>
-<div><dt>Результат</dt><dd>Самостоятельное работающее приложение, открывающееся в браузере</dd></div>
-<div><dt>Участие</dt><dd>Бесплатное, заочное</dd></div>
-<div><dt>Срок подачи конкурсных работ</dt><dd>До 26 февраля 2027 года</dd></div>
-</dl>
-<p>В процессе подготовки школьники самостоятельно придумывают идею, формулируют задания для нейросети, тестируют программу, исправляют ошибки и совершенствуют свой продукт.</p>
-<h3>Задача преподавателя</h3>
-<p>Познакомить детей с конкурсом, выявить заинтересованных учеников и сформировать команды.</p>
-<p>Техническое сопровождение разработки и подготовку конкурсных материалов обеспечивает педагог дополнительного образования по направлению «Искусственный интеллект».</p>
-<p class="service-note">Доступ к нейросети организуется преподавателем с учётом возраста участников и условий использования сервиса.</p>
+<section aria-labelledby="materials-title">
+<h2 id="materials-title">Конкурсные материалы</h2>
+<ul class="teacher-list">
+<li>Заявка установленного образца.</li>
+<li>Описание проекта в формате DOC объёмом до 25 страниц.</li>
+<li>Видеозащита проекта продолжительностью до 3 минут.</li>
+</ul>
+</section>
+<section aria-labelledby="criteria-title">
+<h2 id="criteria-title">Критерии оценки</h2>
+<ul class="teacher-list">
+<li>Оригинальность идеи и новизна.</li>
+<li>Техническая сложность с учётом возраста участников.</li>
+<li>Завершённость и функциональность проекта.</li>
+<li>Качество документации.</li>
+<li>Качество видеозащиты.</li>
+</ul>
+</section>
 </div>
 </details>
+<section class="organizer" aria-label="Организатор конкурса">
+<p><strong>Организатор:</strong> МАУ ДО ДЮЦ «Ровесник», г. Красноуральск.</p>
+</section>
 </main>
 <footer>Школа №14 · Курс ИИ</footer>
 </body>
